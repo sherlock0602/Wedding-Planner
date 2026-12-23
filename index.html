@@ -36,15 +36,119 @@ main.fold{display:block}main.fold aside{display:none}main.fold article{height:10
 .start h1{font-size:26px;margin:12px 0}.start svg{min-width:94px;max-width:122px}.start #error{color:#a32f42}
 dialog{max-height:92dvh;overflow:auto}dialog button{min-height:44px}header h1{overflow-wrap:anywhere;max-width:70vw}header>div:first-child{max-width:100%}
 </style>
-<div id="locked"><div class="start"><div id="bouquet"></div><small>W E D D I N G　 /　 0 3</small><h1>花席 · 婚禮座位圖</h1>
+<style>:root{--wine:#80364b;--ink:#422f37;--muted:#78686b;--line:#eadfdb}
+.ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none;vertical-align:middle;pointer-events:none}
+.twig{position:absolute;pointer-events:none;color:#b38b50}
+button{transition:background-color .15s,border-color .15s,box-shadow .15s}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ab7753;outline-offset:2px}
+dialog::backdrop{background:rgba(44,27,33,.37);backdrop-filter:blur(4px)}
+dialog{box-shadow:0 20px 70px #38162530;color:var(--ink)}
+#dlg{background:#fffdf9;width:420px;line-height:1.65}
+#dlg button{padding:8px 15px}
+#filesPanel{padding:0;width:570px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);border-radius:25px;background:#fffcfa;overflow:hidden}
+#filesPanel[open]{display:flex;flex-direction:column;animation:pop .17s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(7px)}}
+#filesPanel button{margin:0;line-height:1.35}
+.fileHead{position:relative;padding:24px 28px 18px;overflow:hidden;background:linear-gradient(120deg,#f8e8e4,#fcf6ee);flex:none}
+.fileHead h2{letter-spacing:2px;font-size:25px;font-family:"Noto Serif TC","Songti TC",serif;margin-bottom:6px}
+.fileHead div{font-size:14px;color:#78565a}
+.fileHead .twig{width:200px;right:30px;top:3px;opacity:.48;transform:rotate(-8deg)}
+#xFiles{position:absolute;right:17px;top:17px;border:1px solid #ead7ca;border-radius:50%;background:#fffdf9;width:40px;min-height:40px;color:var(--wine);display:grid;place-items:center}
+#xFiles:hover{background:#f6e1dc}
+.switcher{flex:none;display:flex;gap:28px;padding:0 28px;border-bottom:1px solid var(--line)}
+.switcher button{padding:14px 3px 12px;background:none;color:#7c6c6b;border:none;border-radius:0;font-weight:600;border-bottom:3px solid transparent}
+.switcher button[aria-pressed="true"]{color:var(--wine);border-color:var(--wine)}
+.fileBody{overflow:auto;overscroll-behavior:contain;padding:20px 28px 22px}
+.fileBody h3{font-size:14px;font-weight:650;letter-spacing:1px;margin:19px 0 9px;color:#705652;display:flex;align-items:center;gap:12px}
+.fileBody h3:first-child{margin-top:0}
+.fileBody h3:after{content:'';height:1px;background:var(--line);flex:1}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;padding:13px;text-align:left;background:white;border-radius:14px;border:1px solid var(--line);color:var(--ink)}
+.choice i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.choice .ico{width:21px;height:21px}
+.choice b{display:block;font-size:15px;font-weight:650}
+.choice small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.choice:hover{background:#fff9f3;border-color:#c9a487;box-shadow:0 3px 12px #7346240c}
+.choice.primary{color:white;background:linear-gradient(115deg,#753044,#98475b);border:none;padding:16px;box-shadow:0 4px 10px #8546591f}
+.primary i{background:#ffffff21}.primary b{font-size:17px}.primary small{color:#ffede8}.primary>.ico{margin-left:auto}
+.primary:hover{background:#722a40}
+.sage i{color:#386b60;background:#e7f2ec}.gold i{color:#8b6236;background:#f8efdf}.berry i{color:#993f58;background:#f8e8ec}
+.privacy,.fileBody p{font-size:13px;line-height:1.6;color:#786865;margin:16px 0 0}
+.privacy{display:flex;gap:8px;align-items:flex-start}.privacy .ico{width:17px;margin-top:1px}
+.risk{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}.risk summary{cursor:pointer;color:#a13f39;font-size:14px;font-weight:600;padding:9px 0}.risk p{margin:4px 0 12px}
+#filesPanel .danger{color:#a63737;margin-top:8px;border-color:#f2d9d3;background:#fff8f6}
+@media screen{
+body{color:var(--ink);font-family:system-ui,"Microsoft JhengHei",sans-serif}
+header{padding:16px 24px;box-shadow:0 3px 18px #75445308;position:relative;z-index:1;background:#fffdfa}
+header .row button,.start button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600}
+header .row button{padding:10px 14px}
+header h1{font-size:24px;letter-spacing:1.5px}
+header>div:first-child{display:flex;align-items:center;gap:13px}
+#brand{display:grid;place-items:center;background:#82384d;color:#f8dfb3;border-radius:50% 50% 14px 14px;width:46px;height:51px;flex:none}
+#brand svg{width:32px;height:32px;stroke-width:1.25}
+#status{color:#74665e;margin-top:2px}#stats{display:flex;align-items:center;gap:16px;font-size:15px;font-weight:500;color:#74605a}
+#stats b{color:#83384c;font-weight:650}#stats span{border-left:1px solid #ddcfc8;padding-left:16px}
+#stats b:after{content:'';display:block;height:4px;background:linear-gradient(to right,#a34b61 var(--pct),#ecdfdc var(--pct));margin-top:5px;border-radius:4px}
+#save{border-color:#c99da7;color:var(--wine);background:#fff9f8}#save:hover{background:#fae9ea}
+#auto{background:var(--wine);box-shadow:0 3px 8px #80364b20}#auto:hover{background:#66273b}
+#tray{background:#fffdfb;padding:18px 15px;gap:14px}
+#tray .row:nth-child(2){justify-content:space-between}
+#left{color:var(--wine)}#up,#down{width:34px;min-height:34px;padding:3px;border-radius:50%}
+#list .card{padding:11px 8px;border-radius:14px;box-shadow:0 3px 8px #68423908}
+#list .card:hover{border-color:#c6929e}
+#list .emptyState{grid-column:1/-1;text-align:center;padding:36px 4px;color:var(--muted);display:grid;justify-items:center;gap:10px}
+.emptyState>.ico{width:34px;height:34px;color:#b68759}
+.emptyState b{font-size:16px;color:#654952}
+#quickImport{color:#85384e;padding-inline:18px}
+#hall{background:radial-gradient(ellipse at 50% 35%,#fffaf4,#f6ede5)}
+#view{background-image:radial-gradient(#d9c9bb 1px,transparent 1px)}
+.stage{display:flex;align-items:center;justify-content:center;gap:24px;background:linear-gradient(100deg,#733145,#9e4a5d,#753147);text-shadow:0 2px 4px #4b1a2550}
+.stage:before,.stage:after{content:'✧';color:#ffe1a3;font-size:28px}
+.cloth{border-color:#c89e65;background:radial-gradient(circle,#fffefa 36%,#fff4e2 65%,#f0dabe);box-shadow:inset 0 0 0 7px #fff9ef,inset 0 0 0 9px #edddc4,0 12px 22px #80502121}
+.cloth button{background:#f9eee8;padding:6px 13px;border-radius:18px}
+.seat:not(.occupied){background:#fffefb;color:#977047;border-style:solid;border-color:#e3ccac}
+.seat:not(.occupied):hover{background:#f8e9d8}
+.dock,#hall nav{box-shadow:0 5px 18px #59391d10}
+.dock{border-radius:20px;padding:6px;bottom:14px}
+#locked{position:relative;isolation:isolate;background:radial-gradient(ellipse at top left,#f1d8d5,transparent 56%),linear-gradient(140deg,#fffaf2,#f8eee5)}
+#locked>.twig{width:min(44vw,580px);z-index:-1;opacity:.44;right:0;top:0}
+#locked>.twig+.twig{bottom:0;left:0;top:auto;transform:rotate(180deg)}
+.start{margin-top:max(0px,calc(44dvh - 290px));border-radius:120px 120px 24px 24px;outline:1px solid #dfbc8b;outline-offset:-8px;padding:40px clamp(24px,5vw,50px);background:#fffdfa}
+.start>small:first-of-type{font:12px Georgia;color:#997644;display:block;margin-top:14px;letter-spacing:1px}.start h1{font-size:28px}.start p{margin:14px 0}.start details{margin-bottom:16px}
+}
+@media screen and (max-width:1000px){header{padding:10px 12px}#brand{display:none}header .row button{padding:9px}#stats{gap:8px}#stats span{padding-left:8px}}
+@media screen and (max-width:800px){
+header{padding:8px 10px;gap:7px}header h1{font-size:19px}header .row{width:100%;gap:5px}header .row button{flex:auto;min-height:38px;padding:7px 4px;font-size:14px;gap:4px}header .ico{width:16px}#stats{font-size:13px}#stats b:after{height:3px;margin-top:3px}
+#tray{gap:6px;padding:6px 9px}#tray .row:nth-child(2){justify-content:start}#tray #up{margin-left:auto}
+#list .card{padding:6px 5px}#list .emptyState{padding:2px;display:flex;justify-content:center;flex-wrap:wrap}#list .emptyState small,#list .emptyState>.ico{display:none}
+.dock{bottom:6px;padding:4px}
+}
+@media(max-width:540px){
+#filesPanel{border-radius:20px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 18px)}
+.fileHead{padding:18px 16px 14px}.fileHead h2{font-size:22px}.fileHead .twig{width:135px;right:22px;top:0;opacity:.32}
+#xFiles{right:12px;top:12px}.switcher{padding:0 16px;gap:23px}.switcher button{padding:12px 2px 10px}
+.fileBody{padding:14px}.choices{gap:8px}.choice{flex-direction:column;align-items:flex-start;gap:7px;padding:11px}
+.choice b{font-size:14px}.choice small{font-size:12px}.choice i{width:30px;height:30px;border-radius:9px}.choice .ico{height:18px;width:18px}
+.choice.primary,.choice.danger{flex-direction:row;align-items:center}.choice.primary{padding:13px}.primary b{font-size:16px}.primary>.ico{display:none}
+.fileBody h3{margin:14px 0 7px}.privacy{margin-top:12px;font-size:12px}
+}
+@media(max-width:365px){header .row .ico{display:none}#stats{font-size:12px}header h1{font-size:16px}.choice{padding:9px}.fileBody{padding:10px}}
+@media print{#brand,#filesPanel{display:none!important}}
+@media(prefers-reduced-motion:reduce){#filesPanel[open]{animation:none}}
+.choices>.choice:only-child{grid-column:1/-1}
+#filesPanel{-webkit-tap-highlight-color:transparent}
+@media(max-width:540px){.choices>.choice:only-child,.fileBody section>.choice{flex-direction:row;align-items:center}}
+@media screen and (max-width:800px) and (orientation:portrait){#tray:has(#quickImport){height:146px}#tray:has(#quickImport) #list{padding:0;min-height:46px}}
+</style>
+<div id="locked"><div class="start"><div id="bouquet"></div><small>W E D D I N G　 P L A N N E R</small><h1>花席 · 婚禮座位圖</h1>
 <p>匯入出席調查或已儲存的排座 Excel。<br>名單只在這台裝置處理。</p>
 <button class="main" id="importBtn">匯入 Excel（.xlsx）</button><button id="template">下載 Excel 範本</button><button id="empty">從空白會場開始</button>
 <details><summary>使用舊版名單</summary><button id="unlock">匯入私人版 HTML</button>如有舊版 JSON 備份，匯入私人版後請到「名單與輸出」還原。</details><p id="error"></p><small>本機自動儲存 · 換裝置請攜帶排座 Excel</small></div></div>
 <input id="code" hidden><input type="file" id="seed" hidden><input type="file" id="xlsx" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
-<div hidden id="app"><header><div><h1>花席 · 婚禮座位圖</h1><div id="status"></div></div><div id="stats"></div><div class="row"><button id="undo">↶ 復原</button><button id="auto" class="main">自動排座</button><button id="add">＋ 圓桌</button><button id="save">名單與輸出</button></div></header>
+<div hidden id="app"><header><div><span id="brand"></span><div><h1>花席 · 婚禮座位圖</h1><div id="status"></div></div></div><div id="stats"></div><div class="row"><button id="undo">↶ 復原</button><button id="auto" class="main">自動排座</button><button id="add">＋ 圓桌</button><button id="save">名單與輸出</button></div></header>
 <main><aside id="tray"><div class="row"><input id="filter" type="search" placeholder="搜尋姓名"><select id="side"><option>全部</option><option>男方</option><option>女方</option><option>共同</option></select><button id="new">＋ 賓客</button></div><div class="row"><b id="left"></b><small>整組拖入桌</small><button id="up">↑</button><button id="down">↓</button></div><div id="list"></div></aside>
 <article id="hall"><nav><button id="back">移回名單</button><button id="edit">編輯賓客</button><button id="clear">取消選取</button><small id="hint">雙指縮放 · 拖桌心移桌 · 點桌面放大</small></nav><div id="view"><div id="world"><div class="stage" id="stage">❧　婚 禮 舞 台　☙</div><div id="tables"></div></div></div><div class="dock"><button id="toggle">收合</button><button id="pan">手掌</button><button id="minus">−</button><span id="pct"></span><button id="plus">＋</button><button id="fit">全景</button><button id="focus" aria-label="專注模式">⛶</button></div></article></main></div>
-<dialog id="dlg"></dialog><div hidden id="toast"></div><input type="file" id="file" accept=".json" hidden>
+<dialog id="filesPanel" aria-labelledby="filesTitle"></dialog><dialog id="dlg"></dialog><div hidden id="toast"></div><input type="file" id="file" accept=".json" hidden>
 <script>/*MIT License
 
 Copyright (c) 2023 Arjun Barrett
@@ -98,11 +202,12 @@ const flowers='<svg viewBox="0 0 120 42" width="90" style="width:26cqw"><g fill=
 function render(){
 document.querySelector('header h1').textContent=s.title||'婚禮座位圖';
 let w=waiting(),p=placed(),all=ids(),cap=s.tables.reduce((a,t)=>a+t.a.length,0);
-$('stats').textContent=p.length+' / '+all.length+' 人入座 · '+s.tables.length+' 桌 '+cap+' 席';
+$('stats').innerHTML='<b>'+p.length+' / '+all.length+' 人入座</b><span>'+s.tables.length+' 桌 '+cap+' 席</span>';
+$('stats').style.setProperty('--pct',(100*p.length/(all.length||1))+'%');
 $('left').textContent='待排 '+w.length+' 人';$('undo').disabled=!hist.length;$('edit').disabled=$('clear').disabled=!sel;$('back').disabled=!sel||!sel.from;
 $('clear').textContent=sel?'取消 · '+name(sel.ids[0]):'取消選取';
 let cards=new Map;for(let id of w.filter(matches)){let k=id.split('.')[0];if(!cards.has(k))cards.set(k,[]);cards.get(k).push(id)}
-$('list').innerHTML=[...cards.values()].map(a=>{let g=group(a[0]);return '<button class="card '+(sel?.ids.includes(a[0])?'chosen':'')+'" data-ids="'+a+'"><em>'+a.length+'人</em><b><span class="grip">⠿</span>'+esc(g.names[0])+'</b><small>'+g.side+' <span class="tag">'+esc(g.note)+'</span>'+(a[0].endsWith('.0')?'':' · 同行')+'</small></button>'}).join('')||'<p>'+(w.length?'沒有符合的待排賓客':'全員已入座 ♡')+'</p>';
+$('list').innerHTML=[...cards.values()].map(a=>{let g=group(a[0]);return '<button class="card '+(sel?.ids.includes(a[0])?'chosen':'')+'" data-ids="'+a+'"><em>'+a.length+'人</em><b><span class="grip">⠿</span>'+esc(g.names[0])+'</b><small>'+g.side+' <span class="tag">'+esc(g.note)+'</span>'+(a[0].endsWith('.0')?'':' · 同行')+'</small></button>'}).join('')||'<div class="emptyState">'+icon('guest')+(all.length?'<b>'+(w.length?'沒有符合的待排賓客':'全員已入座 ♡')+'</b>':'<b>尚未加入賓客</b><small>匯入名單，或點上方「＋ 賓客」</small><button id="quickImport">匯入 Excel</button>')+'</div>';
 $('tables').innerHTML=s.tables.map((t,i)=>{
 let n=t.a.length,used=t.a.filter(Boolean),notes=[...new Set(used.map(group))].filter(g=>g.note).map(g=>esc(g.names[0]+' '+g.note));
 return '<section class="table" data-t="'+i+'"><div class="round"><div class="cloth">'+flowers+'<strong>'+esc(t.name)+'</strong><small>'+used.length+' / '+n+'</small><button data-config="'+i+'">桌位設定</button></div>'+t.a.map((id,j)=>{
@@ -145,7 +250,7 @@ function layout(){
  hall.classList.toggle('picked',!!sel);
  let {x,y,w,h}=bounds(),p=Math.min(702/w,944/h);
  world.style.setProperty('--paper','translate('+(354-p*(x+w/2))+'px,'+(478-p*(y+h/2))+'px) scale('+p+')');
- if(waiting().length&&autoFold){autoFold=false;hall.parentElement.classList.remove("fold");$("toggle").textContent="收合";follow=true}if(!waiting().length&&!hall.parentElement.classList.contains("fold")&&!keptOpen){autoFold=true;hall.parentElement.classList.add("fold");$("toggle").textContent="名單";follow=true}if(waiting().length)keptOpen=false;if(follow)fit();else paint()
+ if(waiting().length&&autoFold){autoFold=false;hall.parentElement.classList.remove("fold");$("toggle").textContent="收合";follow=true}if(ids().length&&!waiting().length&&!hall.parentElement.classList.contains("fold")&&!keptOpen){autoFold=true;hall.parentElement.classList.add("fold");$("toggle").textContent="名單";follow=true}if(waiting().length)keptOpen=false;if(follow)fit();else paint()
 }
 new ResizeObserver(()=>{if(s&&s.stage&&follow)fit()}).observe(view)
 function zoom(value,x=view.clientWidth/2,y=view.clientHeight/2){
@@ -327,7 +432,67 @@ $('xlsx').onchange=async e=>{
 };
 $('importBtn').onclick=()=>$('xlsx').click();$('template').onclick=()=>book(true);
 $('empty').onclick=()=>excelMode({title:'婚禮座位圖',groups:[],tables:[{name:'第 1 桌',a:Array(10).fill(null)}]});
-$('save').onclick=()=>modal('名單與輸出','換裝置請先儲存排座 Excel，再於新裝置匯入。Excel 包含姓名和備註，未加密，請妥善保管。<br><br>圖片及 PDF 會顯示完整會場與已入座姓名，不含內部備註。',{
+const glyphs={
+ rings:'M14 14a6 6 0 1 1-12 0 6 6 0 1 1 12 0Zm8 0a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM12 2v3M7 3l1.5 2M17 3l-1.5 2',
+ save:'M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4',
+ upload:'M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4',
+ grid:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 9h18M3 15h18M10 9v12',
+ folder:'M2 8V6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0 3h20',
+ picture:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Zm-2 14 5-5 4 4 4-5 5 6M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z',
+ doc:'M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h4',
+ print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6Zm11-3h1',
+ list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',
+ edit:'m4 15 12-12 5 5-12 12-6 1ZM13 6l5 5',
+ undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',
+ clear:'M3 10a9 9 0 1 1 1 7M3 4v6h6',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7',
+ close:'M6 6l12 12M18 6 6 18',
+ star:'m10 3 2.4 7L19 12l-6.6 2.3L10 21l-2.2-6.7L1 12l6.8-2Zm9-1v6m-3-3h6',
+ guest:'M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 21c0-9 16-9 16 0m1-14v6m-3-3h6',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.3',
+ arrow:'M5 12h14m-6-6 6 6-6 6'
+};
+function icon(i){return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyphs[i]+'"/></svg>'}
+function twig(){
+ let leaf='<path d="M0 0Q-5-20-29-24Q-24-3 0 0M0 0l-23-19"/>'
+ return '<svg class="twig" viewBox="0 0 210 105" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M210 2Q167 78 16 84M148 51Q106 77 60 37M110 64Q60 105 24 98"/>'+[[47,80,-16],[75,76,15],[96,60,22],[118,61,50],[138,54,46],[161,41,56],[179,29,46],[52,94,126],[91,74,136],[132,59,136],[159,43,130],[184,24,123]].map(([x,y,a])=>'<g transform="translate('+x+' '+y+') rotate('+a+')">'+leaf+'</g>').join('')+'<g transform="translate(55 32)">'+[0,72,144,216,288].map(a=>'<ellipse cy="-10" ry="10" rx="7" transform="rotate('+a+')"/>').join('')+'<circle r="4" fill="currentColor"/></g></svg>'
+}
+const panel=$('filesPanel');
+function openFiles(actions){
+ const row=(label,symbol,sub,color='')=>{
+ if(!actions[label])return '';
+ return '<button class="choice '+color+'" data-action="'+label+'"><i>'+icon(symbol)+'</i><span><b>'+label+'</b><small>'+sub+'</small></span>'+(color==='primary'?icon('arrow'):'')+'</button>'
+ };
+ const n=ids().length,k=placed().length;
+ panel.innerHTML='<div class="fileHead">'+twig()+'<h2 id="filesTitle">名單與輸出</h2><div>'+s.tables.length+' 桌　·　已入座 '+k+' 人　·　待排 '+(n-k)+' 人</div><button id="xFiles" aria-label="關閉">'+icon('close')+'</button></div>'+
+ '<div class="switcher"><button aria-pressed="true">常用功能</button><button aria-pressed="false">設定與管理</button></div>'+
+ '<div class="fileBody"><section>'+
+ row('儲存排座 Excel','save','保留名單、座位與桌位配置，換裝置可接續編輯','primary')+
+ '<h3>名單工具</h3><div class="choices">'+row('匯入 Excel','upload','載入名單或排座紀錄','sage')+row('下載 Excel 範本','grid','空白名單與填寫說明','sage')+'</div>'+
+ '<h3>分享與列印</h3><div class="choices">'+row('下載 PNG 圖檔','picture','分享座位全景','berry')+row('下載 PDF','doc','單頁 A4 座位圖','berry')+row('匯出 CSV','list','逐席名單，含備註','gold')+row('列印','print','開啟瀏覽器列印','gold')+'</div>'+
+ '<div class="privacy">'+icon('info')+'<span>PNG、PDF 僅顯示已入座姓名與會場。Excel、CSV 包含備註且未加密，請妥善保管。</span></div></section>'+
+ '<section hidden><h3>會場設定</h3>'+row('修改標題','edit','修改畫面與輸出圖上的標題','gold')+
+ '<h3>舊版轉移</h3><div class="choices">'+row('匯入舊版 HTML','folder','載入私人版名單','sage')+row('匯入舊備份','upload','還原 JSON 排座紀錄','sage')+row('下載舊版備份','save','保留加密 JSON','sage')+'</div>'+
+ (!key?'<p>如有舊版 JSON 備份，請先匯入對應的私人版 HTML。</p>':'')+
+ '<details class="risk"><summary>清空座位與清除資料</summary><p>建議先儲存排座 Excel。清除本機資料後，無法在此復原。</p>'+
+ row('清空座位','clear','保留賓客名單、圓桌和舞台位置','danger')+row('清除本機資料','trash','刪除此瀏覽器內的名單與排座紀錄','danger')+'</details></section></div>';
+ const tabs=panel.querySelectorAll('.switcher button'),pages=panel.querySelectorAll('section');
+ tabs.forEach((tab,i)=>tab.onclick=()=>{tabs.forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);pages[j].hidden=i!==j});panel.querySelector('.fileBody').scrollTop=0});
+ $('xFiles').onclick=()=>panel.close();
+ panel.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{let fn=actions[b.dataset.action];panel.close();fn()});
+ panel.showModal()
+}
+$('undo').innerHTML=icon('undo')+'復原';
+for(let [id,i] of [['save','folder'],['auto','star'],['importBtn','upload'],['template','grid']])$(id).insertAdjacentHTML('afterbegin',icon(i));
+$('brand').innerHTML=icon('rings');
+$('side').setAttribute('aria-label','依關係篩選');
+$('filter').setAttribute('aria-label','搜尋姓名');
+$('up').ariaLabel='名單往上';$('down').ariaLabel='名單往下';
+$('stage').innerHTML='<span>婚 禮 舞 台</span>';
+$('locked').insertAdjacentHTML('afterbegin',twig()+twig());
+$('tray').addEventListener('click',e=>{if(e.target.closest('#quickImport'))$('xlsx').click()});
+
+$('save').onclick=()=>openFiles({
 '儲存排座 Excel':()=>book(false),'匯入 Excel':()=>$('xlsx').click(),'下載 Excel 範本':()=>book(true),
 '下載 PNG 圖檔':()=>poster(false),'下載 PDF':()=>poster(true),
 '修改標題':()=>{let t=prompt('座位圖標題',s.title);if(t?.trim())change(()=>s.title=t.trim().slice(0,32))},
